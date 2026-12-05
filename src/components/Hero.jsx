@@ -141,7 +141,7 @@ export function Hero() {
                 {/* Seamless Daylight Studio Portrait Container */}
                 <div className="relative rounded-2xl overflow-hidden bg-white aspect-[4/4.5] border border-slate-200/80">
                   <img
-                    src="/assets/founder-portrait.jpg"
+                    src={`${import.meta.env.BASE_URL}assets/founder-portrait.jpg`}
                     alt="Sneha — Founder of Snestrix, Software Developer & Technical Trainer"
                     className="w-full h-full object-cover object-top"
                   />

@@ -67,7 +67,7 @@ export function AboutBrand() {
             <div className="h-full pearl-glass rounded-3xl p-6 flex flex-col justify-start gap-1">
               <div className="rounded-2xl bg-white p-2 shadow-inner overflow-hidden border border-slate-200/80 flex items-center justify-center">
                 <img
-                  src="/assets/snestrix-logo.jpg"
+                  src={`${import.meta.env.BASE_URL}assets/snestrix-logo.jpg`}
                   alt="Snestrix — Software & Web Solutions Official Logo"
                   className="w-full max-w-[290px] h-auto object-contain scale-110"
                 />

@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f4f8fc;
+    color: #0b1b35;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-code {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Precision light studio dot backdrop */
+.bg-studio-dots {
+  background-image: radial-gradient(rgba(11, 34, 70, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Pearl Frosted Glass Cards */
+.pearl-glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 247, 253, 0.85) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 42, 82, 0.09);
+  box-shadow: 0 12px 32px -12px rgba(10, 35, 72, 0.08);
+}
+
+.pearl-glass-highlight {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(232, 246, 255, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  box-shadow: 0 20px 45px -15px rgba(6, 182, 212, 0.16);
+}
+
+/* 3D Transform helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 24px);
+  }
+  50% {
+    transform: translate3d(0, -8px, 24px);
+  }
+}
+
+.animate-float-3d {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #eaf1f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4;
+}

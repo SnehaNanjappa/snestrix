@@ -17,7 +17,7 @@ export function ContactAndFooter({ prefillNotes = '' }) {
     name: '',
     business: '',
     phone: '',
-    industry: 'Local Shop / Retail',
+    industry: 'Shop / Retail',
     message: '',
   });
   const [copied, setCopied] = useState(false);
@@ -102,10 +102,10 @@ export function ContactAndFooter({ prefillNotes = '' }) {
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-600">
                   Let&apos;s Build Together
                 </p>
-                <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B2246] mt-2">
-                  Ready to Take Your Hosur Business Online?
+                <h2 data-reveal="left" style={{ '--reveal-delay': '70ms' }} className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B2246] mt-2">
+                  Ready to Take Your Business Online?
                 </h2>
-                <p className="text-slate-600 mt-3 leading-relaxed">
+                <p data-reveal="left" style={{ '--reveal-delay': '140ms' }} className="text-slate-600 mt-3 leading-relaxed">
                   Message directly on WhatsApp or submit your business details for a free 15-minute consultation and
                   tailored website plan.
                 </p>
@@ -116,10 +116,12 @@ export function ContactAndFooter({ prefillNotes = '' }) {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pearl-glass rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-emerald-400 transition-colors group"
+                  data-reveal="scale"
+                  style={{ '--reveal-delay': '0ms' }}
+                  className="contact-card pearl-glass rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-emerald-400 transition-colors group"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700">
+                    <div className="contact-icon p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700">
                       <MessageCircle className="w-5 h-5" />
                     </div>
                     <div>
@@ -132,10 +134,12 @@ export function ContactAndFooter({ prefillNotes = '' }) {
 
                 <a
                   href={`tel:${siteConfig.phoneDisplay.replace(/\s+/g, '')}`}
-                  className="pearl-glass rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-cyan-400 transition-colors group"
+                  data-reveal="scale"
+                  style={{ '--reveal-delay': '70ms' }}
+                  className="contact-card pearl-glass rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-cyan-400 transition-colors group"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="p-2.5 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-700">
+                    <div className="contact-icon p-2.5 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-700">
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
@@ -148,10 +152,12 @@ export function ContactAndFooter({ prefillNotes = '' }) {
 
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="pearl-glass rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-blue-400 transition-colors group"
+                  data-reveal="scale"
+                  style={{ '--reveal-delay': '140ms' }}
+                  className="contact-card pearl-glass rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-blue-400 transition-colors group"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-700">
+                    <div className="contact-icon p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-700">
                       <Mail className="w-5 h-5" />
                     </div>
                     <div>
@@ -162,14 +168,14 @@ export function ContactAndFooter({ prefillNotes = '' }) {
                   <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600" />
                 </a>
 
-                <div className="pearl-glass rounded-2xl p-4 flex items-center gap-3.5">
+                <div data-reveal="scale" style={{ '--reveal-delay': '210ms' }} className="pearl-glass rounded-2xl p-4 flex items-center gap-3.5">
                   <div className="p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-[#0B2246]">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
                     <p className="text-xs text-slate-500">Serving Locally &amp; Remotely</p>
                     <p className="text-sm font-bold text-[#0B2246]">
-                      {siteConfig.location} · SIPCOT · Krishnagiri
+                      {siteConfig.location} · Remote Projects Welcome
                     </p>
                   </div>
                 </div>
@@ -180,6 +186,7 @@ export function ContactAndFooter({ prefillNotes = '' }) {
             <div className="lg:col-span-7">
               <form
                 onSubmit={handleSubmit}
+                data-reveal="right"
                 className="pearl-glass-highlight rounded-3xl p-6 sm:p-8 space-y-5"
               >
                 <div className="flex items-center justify-between gap-2">
@@ -243,8 +250,8 @@ export function ContactAndFooter({ prefillNotes = '' }) {
                       onChange={(e) => setForm({ ...form, industry: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-[#0B2246] focus:outline-none focus:border-cyan-500"
                     >
-                      <option>Local Shop / Retail</option>
-                      <option>Manufacturing / SIPCOT B2B</option>
+                      <option>Shop / Retail</option>
+                      <option>Manufacturing / B2B</option>
                       <option>Clinic / Dental / Healthcare</option>
                       <option>Restaurant / Catering</option>
                       <option>Academy / Training Workshop</option>
@@ -270,7 +277,7 @@ export function ContactAndFooter({ prefillNotes = '' }) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#0B2246] via-[#134080] to-cyan-600 hover:brightness-110 shadow-lg cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="action-lift flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#0B2246] via-[#134080] to-cyan-600 hover:brightness-110 shadow-lg cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     <Send className="w-4 h-4" />
                     {submitting ? 'Sending Request...' : 'Send Consultation Request'}
@@ -336,7 +343,7 @@ export function ContactAndFooter({ prefillNotes = '' }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Snestrix on WhatsApp"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs shadow-xl shadow-emerald-700/30 hover:scale-105 transition-transform"
+        className="action-lift fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs shadow-xl shadow-emerald-700/30 hover:scale-105 transition-transform"
       >
         <MessageCircle className="w-4 h-4" />
         <span className="hidden sm:inline">WhatsApp Us</span>

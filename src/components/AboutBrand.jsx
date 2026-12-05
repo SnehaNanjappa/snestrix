@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, ShieldCheck, Zap, Users, Languages, Layers } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, Zap, Users, Languages, Layers } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import { Tilt3DCard } from './Tilt3DCard';
 
@@ -9,7 +9,7 @@ const differentiators = [
     accent: 'text-cyan-700 bg-cyan-50 border-cyan-200',
     title: 'Clean Custom Code, Not Slow Templates',
     description:
-      'As an active Software Developer, I engineer lightweight, mobile-first websites that load quickly even on 4G connections across Hosur.',
+      'As an active Software Developer, I engineer lightweight, mobile-first websites that load quickly across devices and network conditions.',
   },
   {
     icon: Users,
@@ -39,8 +39,8 @@ const stackLayers = [
     color: 'from-blue-50 to-indigo-50 border-blue-300 text-[#0B2246]',
   },
   {
-    label: 'Layer 01 · Local SEO & Training Handover',
-    desc: 'Google Maps visibility + 1-on-1 team training',
+    label: 'Layer 01 · Search Visibility & Training',
+    desc: 'Search-ready setup + 1-on-1 team training',
     color: 'from-emerald-50 to-teal-50 border-emerald-300 text-[#0B2246]',
   },
 ];
@@ -52,11 +52,11 @@ export function AboutBrand() {
     <section id="about" className="py-20 sm:py-24 relative bg-white border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-600">
+          <p data-reveal="left" className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-600">
             About Snestrix
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B2246] mt-2 leading-tight">
-            Built by a Working Developer &amp; Technical Trainer — Right Here in Hosur.
+          <h2 data-reveal="left" style={{ '--reveal-delay': '80ms' }} className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B2246] mt-2 leading-tight">
+            Built by a Working Developer &amp; Technical Trainer — Focused on Your Goals.
           </h2>
         </div>
 
@@ -64,7 +64,7 @@ export function AboutBrand() {
         <div className="grid lg:grid-cols-12 gap-6">
           {/* Bento Tile 1: Official Brand Logo Card */}
           <Tilt3DCard className="lg:col-span-5 rounded-3xl" intensity={6}>
-            <div className="h-full pearl-glass rounded-3xl p-6 flex flex-col justify-start gap-1">
+            <div data-reveal="left" className="h-full pearl-glass rounded-3xl p-6 flex flex-col justify-start gap-1">
               <div className="rounded-2xl bg-white p-2 shadow-inner overflow-hidden border border-slate-200/80 flex items-center justify-center">
                 <img
                   src={`${import.meta.env.BASE_URL}assets/snestrix-logo.jpg`}
@@ -85,17 +85,17 @@ export function AboutBrand() {
                 </div>
 
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  <strong className="text-[#0B2246]">Snestrix</strong> helps Hosur businesses turn offline reputation into
-                  fast, high-converting digital experiences.
+                  <strong className="text-[#0B2246]">Snestrix</strong> helps businesses turn their expertise into fast,
+                  high-converting digital experiences.
                 </p>
 
                 <div className="pt-1 flex flex-wrap gap-2">
-                  {siteConfig.serviceAreas.map((area) => (
+                  {siteConfig.brandHighlights.map((area) => (
                     <span
                       key={area}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700"
                     >
-                      <MapPin className="w-3 h-3 text-cyan-600" />
+                      <CheckCircle2 className="w-3 h-3 text-cyan-600" />
                       {area}
                     </span>
                   ))}
@@ -107,11 +107,11 @@ export function AboutBrand() {
           {/* Bento Tile 2: Differentiators + Interactive 3D Isometric Stack */}
           <div className="lg:col-span-7 flex flex-col gap-5">
             <div className="grid gap-4">
-              {differentiators.map((item) => {
+              {differentiators.map((item, index) => {
                 const Icon = item.icon;
                 return (
                   <Tilt3DCard key={item.title} intensity={4} className="rounded-2xl">
-                    <div className="pearl-glass rounded-2xl p-5 flex items-start gap-4">
+                    <div data-reveal="right" style={{ '--reveal-delay': `${index * 80}ms` }} className="pearl-glass rounded-2xl p-5 flex items-start gap-4">
                       <div className={`p-2.5 rounded-xl border shrink-0 ${item.accent}`}>
                         <Icon className="w-5 h-5" />
                       </div>
@@ -131,6 +131,7 @@ export function AboutBrand() {
 
             {/* Interactive 3D Isometric Web Architecture Stack */}
             <div
+              data-reveal="up"
               onMouseEnter={() => setExpandedLayers(true)}
               onMouseLeave={() => setExpandedLayers(false)}
               onClick={() => setExpandedLayers((v) => !v)}

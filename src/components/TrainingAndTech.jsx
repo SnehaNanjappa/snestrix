@@ -42,13 +42,13 @@ export function TrainingAndTech() {
           {/* Left: Developer & Trainer Authority */}
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-600">
+              <p data-reveal="left" className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-600">
                 Developer &amp; Technical Trainer
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B2246] mt-2">
+              <h2 data-reveal="left" style={{ '--reveal-delay': '70ms' }} className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B2246] mt-2">
                 Engineering Discipline Meets Clear Teaching.
               </h2>
-              <p className="text-slate-600 mt-3 leading-relaxed">
+              <p data-reveal="left" style={{ '--reveal-delay': '140ms' }} className="text-slate-600 mt-3 leading-relaxed">
                 Alongside building business websites through Snestrix, I work actively as a Software Developer and
                 Technical Trainer — mentoring students, freshers, and teams on modern web engineering.
               </p>
@@ -65,7 +65,7 @@ export function TrainingAndTech() {
                     : 'bg-emerald-50 border-emerald-200 text-emerald-700';
                 return (
                   <Tilt3DCard key={item.title} intensity={4} className="rounded-2xl">
-                    <div className="pearl-glass rounded-2xl p-5 flex items-start gap-4">
+                    <div data-reveal="left" style={{ '--reveal-delay': `${idx * 80}ms` }} className="pearl-glass rounded-2xl p-5 flex items-start gap-4">
                       <div className={`p-2.5 rounded-xl border shrink-0 ${badgeColor}`}>
                         <Icon className="w-5 h-5" />
                       </div>
@@ -86,7 +86,7 @@ export function TrainingAndTech() {
 
           {/* Right: Business-focused website benefits */}
           <div className="lg:col-span-6">
-            <div className="pearl-glass-highlight rounded-3xl p-6 sm:p-8 space-y-6">
+            <div data-reveal="right" className="pearl-glass-highlight rounded-3xl p-6 sm:p-8 space-y-6">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-600">
                   Made for your business
@@ -100,15 +100,17 @@ export function TrainingAndTech() {
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3">
-                {businessBenefits.map((benefit) => {
+                {businessBenefits.map((benefit, index) => {
                   const Icon = benefit.icon;
                   return (
                     <div
                       key={benefit.title}
-                      className="rounded-2xl bg-white border border-slate-200 p-4"
+                      data-reveal="scale"
+                      style={{ '--reveal-delay': `${index * 70}ms` }}
+                      className="benefit-card rounded-2xl bg-white border border-slate-200 p-4"
                     >
-                      <div className="inline-flex p-2 rounded-xl bg-cyan-50 border border-cyan-100 text-cyan-700">
-                        <Icon className="w-4 h-4" />
+                      <div className="benefit-icon inline-flex p-2 rounded-xl bg-cyan-50 border border-cyan-100 text-cyan-700">
+                        <Icon className="benefit-icon-glyph w-4 h-4" />
                       </div>
                       <h4 className="font-display text-sm font-bold text-[#0B2246] mt-3">
                         {benefit.title}
@@ -123,16 +125,16 @@ export function TrainingAndTech() {
 
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center w-full rounded-xl px-4 py-3 text-sm font-bold text-white bg-gradient-to-r from-[#0B2246] to-cyan-700 hover:brightness-110 transition"
+                className="action-lift inline-flex items-center justify-center w-full rounded-xl px-4 py-3 text-sm font-bold text-white bg-gradient-to-r from-[#0B2246] to-cyan-700 hover:brightness-110 transition"
               >
                 Discuss Your Business Website
               </a>
             </div>
 
               {/* Training Callout */}
-              <div className="mt-5 rounded-2xl bg-gradient-to-r from-[#0B2246] to-[#143D7A] p-5 text-white shadow-lg">
+              <div data-reveal="up" className="mt-5 rounded-2xl bg-gradient-to-r from-[#0B2246] to-[#143D7A] p-5 text-white shadow-lg">
                 <p className="text-sm font-bold">
-                  Looking for a Technical Trainer or College Workshop in Hosur?
+                  Looking for a Technical Trainer or College Workshop?
                 </p>
                 <p className="text-xs text-slate-200 mt-1.5 leading-relaxed">
                   Reach out for hands-on Frontend, React, Full-Stack Web Development bootcamps, or corporate team

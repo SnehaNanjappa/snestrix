@@ -1,22 +1,22 @@
 export const industriesServed = [
-  'SIPCOT Manufacturing & CNC',
+  'Manufacturing & CNC',
   'Clinics & Dental Studios',
   'Retail Showrooms & Boutiques',
   'Restaurants & Cloud Kitchens',
   'Coaching & Skill Academies',
   'Real Estate & Builders',
   'Auto & EV Suppliers',
-  'Local Service Businesses',
+  'Professional Services',
 ];
 
 export const services = [
   {
     id: 'business-sites',
     title: 'Business & Industrial Websites',
-    category: 'Local & B2B',
+    category: 'Business & B2B',
     accent: 'cyan',
     description:
-      'High-credibility websites for Hosur manufacturers, SIPCOT suppliers, contractors, and service firms — engineered to convert visitors into enquiries.',
+      'High-credibility websites for manufacturers, suppliers, contractors, and service firms — engineered to convert visitors into enquiries.',
     highlights: ['Product & capability showcase', 'RFQ / quote forms', 'Fast mobile loading'],
     icon: 'Building2',
   },
@@ -52,12 +52,12 @@ export const services = [
   },
   {
     id: 'local-seo',
-    title: 'Google Business & Local SEO',
+    title: 'Search Visibility & SEO',
     category: 'Visibility',
     accent: 'amber',
     description:
-      'Technical SEO structure, Schema markup, and Google Business Profile optimization so Hosur customers find your business first on Search and Maps.',
-    highlights: ['Hosur keyword targeting', 'Core Web Vitals speed', 'Maps & WhatsApp funnel'],
+      'Technical SEO structure, Schema markup, and Google Business Profile setup to help people discover your business on Search and Maps.',
+    highlights: ['Search-ready structure', 'Core Web Vitals speed', 'Maps & WhatsApp enquiries'],
     icon: 'MapPin',
   },
   {
@@ -97,7 +97,7 @@ export const trainerHighlights = [
   {
     title: 'Workshops & Corporate Upskilling',
     description:
-      'Available for college bootcamps, fresher web-dev mentorship, and hands-on technical training sessions in and around Hosur.',
+      'Available for college bootcamps, fresher web-dev mentorship, and hands-on technical training online or on-site.',
   },
 ];
 
@@ -105,17 +105,17 @@ export const packages = [
   {
     id: 'starter',
     name: 'Starter Presence',
-    badge: 'Ideal for Local Shops & Clinics',
+    badge: 'Ideal for Small Businesses',
     priceRange: '₹5,999',
     priceNote: 'Launch Offer · One-Time Dev',
     timeline: '4–5 Days Delivery',
     popular: false,
-    description: 'Everything a local Hosur business needs to look credible online and get direct WhatsApp leads.',
+    description: 'Everything your business needs to look credible online and get direct WhatsApp enquiries.',
     features: [
       'Custom 1-page modern responsive website',
       'Direct WhatsApp, Call & Google Maps links',
       'Service / product highlights & inquiry form',
-      'Mobile-first speed & basic local SEO setup',
+      'Mobile-first speed & search-ready setup',
       '30-min handover walkthrough session',
     ],
   },
@@ -159,7 +159,7 @@ export const processSteps = [
   {
     step: '01',
     title: '15-Min Discovery Chat',
-    description: 'We discuss your Hosur business goals, target customers, and must-have features in Tamil or English.',
+    description: 'We discuss your business goals, target customers, and must-have features in Tamil or English.',
   },
   {
     step: '02',
@@ -185,7 +185,7 @@ export const faqs = [
   },
   {
     q: 'Why work with Snestrix instead of a big agency or cheap template seller?',
-    a: 'With Snestrix, you work directly with a working Software Developer and Technical Trainer in Hosur. You get clean custom code, zero middleman delays, transparent pricing, and personal handover training.',
+    a: 'With Snestrix, you work directly with a Software Developer and Technical Trainer. You get clean custom code, transparent pricing, and personal handover training.',
   },
   {
     q: 'Will I own my domain name and website code?',
@@ -193,10 +193,10 @@ export const faqs = [
   },
   {
     q: 'Can customers contact or order from us directly on WhatsApp?',
-    a: 'Absolutely. Every Snestrix business website is built around how Hosur customers actually inquire — 1-tap WhatsApp messages with pre-filled product/service details, direct call buttons, and Google Maps pins.',
+    a: 'Absolutely. Every Snestrix business website makes it easy for your customers to enquire with 1-tap WhatsApp messages, direct call buttons, and useful location details.',
   },
   {
-    q: 'Do you also conduct technical training or workshops in Hosur?',
-    a: 'Yes! Alongside building business websites, I work as a Technical Trainer offering full-stack web development mentorship, college workshops, and team upskilling.',
+    q: 'Do you also conduct technical training or workshops?',
+    a: 'Yes! Alongside building business websites, I offer full-stack web development mentorship, college workshops, and team upskilling online or on-site.',
   },
 ];

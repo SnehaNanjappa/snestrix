@@ -48,20 +48,20 @@ export function ServicesSection() {
     <section id="services" className="py-20 sm:py-24 relative bg-[#F4F8FC] border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-600">
+          <p data-reveal="left" className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-600">
             What Snestrix Builds
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B2246] mt-2">
-            Web Solutions for Every Business in Hosur.
+          <h2 data-reveal="left" style={{ '--reveal-delay': '70ms' }} className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B2246] mt-2">
+            Web Solutions Built Around Your Business.
           </h2>
-          <p className="text-slate-600 mt-3 leading-relaxed">
-            Whether you run a precision manufacturing unit in SIPCOT, a clinic on Bagalur Road, or a growing retail
-            brand — every solution is built for mobile speed and real customer inquiries.
+          <p data-reveal="left" style={{ '--reveal-delay': '140ms' }} className="text-slate-600 mt-3 leading-relaxed">
+            Whether you run a manufacturing company, a clinic, a growing retail brand, or a service business — every
+            solution is built for mobile speed and real customer inquiries.
           </p>
         </div>
 
         <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service) => {
+          {services.map((service, index) => {
             const Icon = iconMap[service.icon] || Code2;
             const theme = accentStyles[service.accent] || accentStyles.cyan;
             return (
@@ -71,11 +71,11 @@ export function ServicesSection() {
                 spotlightColor={theme.spotlight}
                 className="rounded-2xl"
               >
-                <article className="h-full pearl-glass rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-300 transition-colors">
+                <article data-reveal="scale" style={{ '--reveal-delay': `${index * 70}ms` }} className="service-card h-full pearl-glass rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-300 transition-colors">
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <div className={`p-3 rounded-xl border ${theme.iconBox}`}>
-                        <Icon className="w-6 h-6" />
+                      <div className={`service-icon-shell p-3 rounded-xl border ${theme.iconBox}`}>
+                        <Icon className="service-icon-glyph w-6 h-6" />
                       </div>
                       <span className="font-mono-code text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600">
                         {service.category}

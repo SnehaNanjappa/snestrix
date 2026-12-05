@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Code2,
   GraduationCap,
-  MapPin,
   Sparkles,
   CheckCircle2,
   Zap,
@@ -22,11 +21,11 @@ export function Hero() {
     >
       {/* Soft Daylight Cyan & Sky Glows */}
       <div
-        className="pointer-events-none absolute -top-32 left-1/5 w-[560px] h-[560px] rounded-full bg-cyan-300/30 blur-[140px]"
+        className="hero-glow pointer-events-none absolute -top-32 left-1/5 w-[560px] h-[560px] rounded-full bg-cyan-300/30 blur-[140px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute top-16 right-1/12 w-[480px] h-[480px] rounded-full bg-blue-300/25 blur-[130px]"
+        className="hero-glow pointer-events-none absolute top-16 right-1/12 w-[480px] h-[480px] rounded-full bg-blue-300/25 blur-[130px]"
         aria-hidden="true"
       />
 
@@ -37,41 +36,36 @@ export function Hero() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Column */}
           <div className="lg:col-span-7 space-y-7">
-            <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-cyan-200 shadow-sm text-xs font-bold tracking-wide text-[#0B2246]">
+            <div data-reveal="scale" className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-cyan-200 shadow-sm text-xs font-bold tracking-wide text-[#0B2246]">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>HOSUR WEB SOLUTIONS &amp; TRAINING</span>
-              <span className="text-slate-300">·</span>
-              <span className="inline-flex items-center gap-1 text-cyan-700">
-                <MapPin className="w-3.5 h-3.5 text-cyan-600" />
-                {siteConfig.location}
-              </span>
+              <span>WEB SOLUTIONS &amp; TECHNICAL TRAINING</span>
             </div>
 
             <div className="space-y-4">
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.7rem] font-extrabold tracking-tight leading-[1.06] text-[#0B2246]">
+              <h1 data-reveal className="font-display text-4xl sm:text-5xl lg:text-[3.7rem] font-extrabold tracking-tight leading-[1.06] text-[#0B2246]">
                 Future-Ready Websites{' '}
-                <span className="bg-gradient-to-r from-cyan-600 via-blue-600 to-[#0B2246] bg-clip-text text-transparent">
-                  Built for Hosur
+                <span className="hero-gradient-text bg-gradient-to-r from-cyan-600 via-blue-600 to-[#0B2246] bg-clip-text text-transparent">
+                  Built for Your
                 </span>{' '}
-                Businesses.
+                Business.
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              <p data-reveal style={{ '--reveal-delay': '90ms' }} className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
                 Hi, I&apos;m <strong className="text-[#0B2246] font-bold">{siteConfig.founderName}</strong> — an active{' '}
                 <span className="text-cyan-700 font-semibold">Software Developer &amp; Technical Trainer</span>{' '}
                 leading <strong className="text-[#0B2246] font-bold">Snestrix</strong>. I craft high-speed websites,
-                digital catalogs, and custom web apps that help local businesses win online — and train your team to
+                digital catalogs, and custom web apps that help your business stand out online — and train your team to
                 run them with confidence.
               </p>
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div data-reveal style={{ '--reveal-delay': '160ms' }} className="flex flex-wrap items-center gap-3.5">
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 shadow-lg shadow-emerald-600/20 transition-all"
+                className="action-lift inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 shadow-lg shadow-emerald-600/20 transition-all"
               >
                 <MessageCircle className="w-4 h-4" />
                 Chat on WhatsApp
@@ -79,7 +73,7 @@ export function Hero() {
 
               <a
                 href="#services"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#0B2246] via-[#133A73] to-cyan-600 hover:brightness-110 shadow-lg shadow-blue-900/20 transition-all"
+                className="action-lift inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#0B2246] via-[#133A73] to-cyan-600 hover:brightness-110 shadow-lg shadow-blue-900/20 transition-all"
               >
                 <Zap className="w-4 h-4" />
                 Explore Solutions
@@ -87,7 +81,7 @@ export function Hero() {
 
               <a
                 href="#pricing"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-[#0B2246] bg-white/90 border border-slate-200 hover:border-cyan-400 hover:text-cyan-700 shadow-sm transition-all"
+                className="action-lift inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-[#0B2246] bg-white/90 border border-slate-200 hover:border-cyan-400 hover:text-cyan-700 shadow-sm transition-all"
               >
                 Estimate Cost
                 <ArrowRight className="w-4 h-4" />
@@ -96,9 +90,11 @@ export function Hero() {
 
             {/* Credibility Strip */}
             <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-2xl">
-              {siteConfig.heroMetrics.map((item) => (
+              {siteConfig.heroMetrics.map((item, index) => (
                 <div
                   key={item.label}
+                  data-reveal="scale"
+                  style={{ '--reveal-delay': `${index * 80}ms` }}
                   className="px-4 py-3 rounded-2xl pearl-glass flex items-start gap-2.5"
                 >
                   <CheckCircle2 className="w-4 h-4 text-cyan-600 shrink-0 mt-0.5" />
@@ -114,7 +110,7 @@ export function Hero() {
           </div>
 
           {/* Right Column: Interactive 3D Tilt Studio Portrait Card */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end perspective-1200">
+          <div data-reveal="right" className="lg:col-span-5 flex justify-center lg:justify-end perspective-1200">
             <Tilt3DCard
               intensity={9}
               spotlightColor="rgba(6, 182, 212, 0.2)"
@@ -134,7 +130,7 @@ export function Hero() {
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                   </div>
                   <span className="font-mono-code text-[11px] text-[#0B2246] font-semibold bg-cyan-50 px-2.5 py-0.5 rounded-full border border-cyan-200">
-                    sneha@snestrix : ~/hosur
+                    sneha@snestrix : ~/workspace
                   </span>
                 </div>
 

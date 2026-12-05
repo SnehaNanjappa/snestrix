@@ -7,7 +7,7 @@ export const siteConfig = {
   founderName: 'Sneha',
   founderRole: 'Software Developer & Technical Trainer',
   location: 'Hosur, Tamil Nadu',
-  serviceAreas: ['Hosur', 'SIPCOT Industrial Hub', 'Krishnagiri', 'Electronic City & Remote'],
+  brandHighlights: ['Solutions for Your Goals', 'Flexible Online Consultations', 'English & Tamil Support'],
   languages: ['English', 'தமிழ் (Tamil)'],
 
   whatsappNumber: '917639948684',
@@ -19,11 +19,11 @@ export const siteConfig = {
   githubUrl: 'https://github.com/',
 
   defaultWhatsappMessage:
-    "Hi Sneha! I visited Snestrix's portfolio and would like to discuss a website for my business in Hosur.",
+    "Hi Sneha! I visited Snestrix's portfolio and would like to discuss a website for my business.",
 
   heroMetrics: [
     { label: 'Core Role', value: 'Developer & Trainer', accent: 'cyan' },
-    { label: 'Local Focus', value: 'Hosur Businesses', accent: 'sky' },
+    { label: 'Client Focus', value: 'Built Around You', accent: 'sky' },
     { label: 'Delivery', value: 'Custom Code + Training', accent: 'emerald' },
   ],
 };

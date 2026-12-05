@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutBrand } from './components/AboutBrand';
@@ -10,6 +10,33 @@ import { ContactAndFooter } from './components/ContactAndFooter';
 
 export function App() {
   const [prefillNotes, setPrefillNotes] = useState('');
+
+  useEffect(() => {
+    const revealElements = document.querySelectorAll('[data-reveal]');
+
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) {
+      revealElements.forEach((element) => element.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -32px 0px' }
+    );
+
+    revealElements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
 
   const scrollToContactWithNote = (note) => {
     setPrefillNotes(note);

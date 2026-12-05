@@ -5,15 +5,15 @@ import { buildWhatsAppUrl } from '../data/siteConfig';
 import { Tilt3DCard } from './Tilt3DCard';
 
 const businessTypes = [
-  { id: 'local', label: 'Shop / Local Service', baseDays: 4 },
+  { id: 'local', label: 'Shop / Service Business', baseDays: 4 },
   { id: 'clinic', label: 'Clinic / Academy', baseDays: 6 },
-  { id: 'b2b', label: 'Manufacturing / SIPCOT B2B', baseDays: 7 },
+  { id: 'b2b', label: 'Manufacturing / B2B', baseDays: 7 },
   { id: 'webapp', label: 'Custom Portal / Web App', baseDays: 14 },
 ];
 
 const featureAddons = [
   { id: 'whatsapp-catalog', label: 'WhatsApp Product / Menu Catalog', extraDays: 2 },
-  { id: 'local-seo', label: 'Google Business & Local SEO Setup', extraDays: 1 },
+  { id: 'local-seo', label: 'Google Business & Search Setup', extraDays: 1 },
   { id: 'booking', label: 'Appointment / Slot Request Form', extraDays: 2 },
   { id: 'admin-panel', label: 'Custom Admin / Inventory Dashboard', extraDays: 7 },
 ];
@@ -60,20 +60,20 @@ export function PricingAndEstimator({ onSelectPackage, onSendEstimate }) {
     <section id="pricing" className="py-20 sm:py-24 relative bg-[#F4F8FC] border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-600">
+          <p data-reveal="left" className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-600">
             Transparent Packages
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B2246] mt-2">
-            Clear Pricing for Hosur Businesses — Zero Hidden Charges.
+          <h2 data-reveal="left" style={{ '--reveal-delay': '80ms' }} className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B2246] mt-2">
+            Clear Pricing for Your Business — Zero Hidden Charges.
           </h2>
-          <p className="text-slate-600 mt-3 leading-relaxed">
+          <p data-reveal="left" style={{ '--reveal-delay': '150ms' }} className="text-slate-600 mt-3 leading-relaxed">
             Every package includes mobile-first design, WhatsApp integration, and personal handover training.
           </p>
         </div>
 
         {/* 3 Pricing Tiers with 3D Tilt */}
         <div className="mt-12 grid lg:grid-cols-3 gap-6">
-          {packages.map((pkg) => (
+          {packages.map((pkg, index) => (
             <Tilt3DCard
               key={pkg.id}
               intensity={pkg.popular ? 7 : 5}
@@ -81,6 +81,8 @@ export function PricingAndEstimator({ onSelectPackage, onSendEstimate }) {
               className="rounded-3xl"
             >
               <article
+                data-reveal="scale"
+                style={{ '--reveal-delay': `${index * 90}ms` }}
                 className={`h-full rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all ${
                   pkg.popular
                     ? 'bg-gradient-to-b from-[#0B2246] to-[#081732] text-white border-2 border-cyan-400 shadow-2xl shadow-blue-950/25 relative'
@@ -136,7 +138,7 @@ export function PricingAndEstimator({ onSelectPackage, onSendEstimate }) {
                 <button
                   type="button"
                   onClick={() => onSelectPackage(pkg)}
-                  className={`mt-8 w-full py-3 px-4 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+                  className={`action-lift mt-8 w-full py-3 px-4 rounded-xl text-sm font-bold transition-all cursor-pointer ${
                     pkg.popular
                       ? 'bg-gradient-to-r from-cyan-400 to-sky-400 text-[#0B2246] hover:brightness-110 shadow-lg'
                       : 'bg-[#0B2246] text-white hover:bg-cyan-700'
@@ -150,7 +152,7 @@ export function PricingAndEstimator({ onSelectPackage, onSendEstimate }) {
         </div>
 
         {/* Interactive Scope & Timeline Estimator */}
-        <div className="mt-14 pearl-glass-highlight rounded-3xl p-6 sm:p-8">
+        <div data-reveal="up" className="mt-14 pearl-glass-highlight rounded-3xl p-6 sm:p-8">
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-3">
@@ -230,7 +232,7 @@ export function PricingAndEstimator({ onSelectPackage, onSendEstimate }) {
             </div>
 
             {/* Estimator Output Card */}
-            <div className="lg:col-span-5 rounded-2xl bg-white border border-slate-200 p-6 space-y-5 shadow-lg">
+            <div data-reveal="right" className="lg:col-span-5 rounded-2xl bg-white border border-slate-200 p-6 space-y-5 shadow-lg">
               <div>
                 <span className="font-mono-code text-[11px] font-semibold uppercase tracking-wider text-cyan-700">
                   Instant Recommendation
@@ -258,7 +260,7 @@ export function PricingAndEstimator({ onSelectPackage, onSendEstimate }) {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 shadow-md"
+                  className="action-lift w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 shadow-md"
                 >
                   <MessageCircle className="w-4 h-4" />
                   Send This Estimate on WhatsApp

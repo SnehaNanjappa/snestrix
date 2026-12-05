@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 /**
  * High-performance CSS 3D tilt & cursor-spotlight card for light & dark surfaces.
@@ -8,10 +8,50 @@ export function Tilt3DCard({
   className = '',
   intensity = 8,
   spotlightColor = 'rgba(6, 182, 212, 0.14)',
+  autoAnimateOnTouch = false,
 }) {
   const cardRef = useRef(null);
   const [transform, setTransform] = useState('perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)');
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
+  const [autoAnimating, setAutoAnimating] = useState(false);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    const hasCoarsePointer =
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(max-width: 768px)').matches;
+
+    if (
+      !autoAnimateOnTouch ||
+      !card ||
+      !hasCoarsePointer ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) {
+      return;
+    }
+
+    let animationTimer;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setAutoAnimating(true);
+            window.clearTimeout(animationTimer);
+            animationTimer = window.setTimeout(() => setAutoAnimating(false), 1500);
+          }
+        });
+      },
+      { threshold: 0.35, rootMargin: '80px 0px' }
+    );
+
+    observer.observe(card);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(animationTimer);
+    };
+  }, [autoAnimateOnTouch]);
 
   const handleMouseMove = (e) => {
     const el = cardRef.current;
@@ -42,11 +82,11 @@ export function Tilt3DCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
-        transform,
+        transform: autoAnimating ? undefined : transform,
         transition: glare.opacity ? 'transform 120ms ease-out' : 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1)',
         willChange: 'transform',
       }}
-      className={`relative preserve-3d ${className}`}
+      className={`relative preserve-3d ${autoAnimating ? 'animate-portrait-on-scroll' : ''} ${className}`}
     >
       <div
         aria-hidden="true"

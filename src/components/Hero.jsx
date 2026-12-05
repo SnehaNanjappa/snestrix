@@ -114,6 +114,7 @@ export function Hero() {
             <Tilt3DCard
               intensity={9}
               spotlightColor="rgba(6, 182, 212, 0.2)"
+              autoAnimateOnTouch
               className="w-full max-w-[395px] rounded-3xl"
             >
               <div

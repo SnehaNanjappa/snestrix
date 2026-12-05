@@ -68,6 +68,25 @@
   animation: floatSlow 5.2s ease-in-out infinite;
 }
 
+@keyframes portraitAutoTilt {
+  0%, 100% {
+    transform: perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);
+  }
+  25% {
+    transform: perspective(1100px) rotateX(4deg) rotateY(-6deg) scale3d(1.02, 1.02, 1.02);
+  }
+  55% {
+    transform: perspective(1100px) rotateX(-3deg) rotateY(5deg) scale3d(1.02, 1.02, 1.02);
+  }
+  80% {
+    transform: perspective(1100px) rotateX(2deg) rotateY(-2deg) scale3d(1.01, 1.01, 1.01);
+  }
+}
+
+.animate-portrait-on-scroll {
+  animation: portraitAutoTilt 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes marqueeScroll {
   0% {
     transform: translateX(0%);
